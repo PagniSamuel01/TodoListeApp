@@ -18,6 +18,7 @@ const todoApp=()=>{
   else{
     if(texte!=="")
   SetList([...list,{id:Date.now(),texte:texte}])
+
   else{
     alert("Entrer une tache non vide")
   }
@@ -39,7 +40,7 @@ return(
   <div className="contenu_tache">
     {list.map((tache)=>(<ol key={tache.id} >
    <div className="taches">
-      <span className="date_tache">{new Date().getHours()+"h"+new Date().getMinutes()}</span> {tache.texte}
+      <span className="date_tache">{new Date().toLocaleDateString('fr-FR')}</span> {tache.texte}
          <button type="button" onClick={()=>{SetModifer(tache.id);SetTexte(tache.texte);}}>Modifier</button>
          <button type="button" onClick={()=>{SetList(list.filter((task)=>task.id!==tache.id))}}>Supprimer</button>
    </div> 
