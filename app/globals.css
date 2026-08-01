@@ -1,19 +1,132 @@
-.carte{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-body{
-  background-color: cadetblue;
-} 
-.texte{
-  font-weight: bolder;
-  font-size: x-large;
+/* ============================================
+   TODO LIST — style simple et professionnel
+   ============================================ */
+
+body {
   margin: 0;
-
+  min-height: 100vh;
+  background-color: #1f2937; /* gris-bleu foncé */
+  font-family: system-ui, -apple-system, sans-serif;
 }
-.taches_table{
-  border: 2px solid;
+
+.menu_todo {
+  max-width: 500px;
+  margin: 60px auto;
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
+.menu_todo h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* ---------- Champ de saisie ---------- */
+
+.texte_input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.texte_input:focus {
+  border-color: #2563eb; /* bleu */
+}
+
+/* ---------- Bouton Ajouter / Valider ---------- */
+
+.menu_todo > button {
+  display: block;
+  margin: 12px 0 24px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.menu_todo > button:hover {
+  background-color: #1d4ed8;
+}
+
+/* ---------- Liste des tâches ---------- */
+
+.contenu_tache {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.taches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.date_tache {
+  font-size: 12px;
+  color: #6b7280;
+  background-color: #e5e7eb;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* le texte de la tâche prend toute la place disponible */
+.taches {
+  flex-wrap: wrap;
+}
+
+/* ---------- Boutons Modifier / Supprimer ---------- */
+
+.taches button {
+  margin-left: auto;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.taches button:first-of-type {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.taches button:last-of-type {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  margin-left: 6px;
+}
+
+.taches button:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .menu_todo {
+    margin: 0;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+}
